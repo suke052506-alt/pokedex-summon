@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ポケモン召喚</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>ポケモン召喚</h1>
+
+    <button id="summonBtn" class="summon-btn">召喚する</button>
+
+    <div class="card" id="card" hidden>
+      <div class="card-header" id="cardHeader">
+        <span class="pokemon-id" id="pokemonId">#000</span>
+        <span class="pokemon-name" id="pokemonName">???</span>
+        <div class="types" id="types"></div>
+      </div>
+      <div class="card-body">
+        <img class="sprite" id="sprite" src="" alt="" />
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+
+    <div class="loading" id="loading" hidden>
+      <div class="pokeball">
+        <div class="pokeball-top"></div>
+        <div class="pokeball-mid"></div>
+        <div class="pokeball-bot"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

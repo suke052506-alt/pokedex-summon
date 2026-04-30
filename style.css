@@ -1,0 +1,184 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #111827;
+  color: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ---- Summon button ---- */
+.summon-btn {
+  padding: 0.9rem 2.8rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(239,68,68,.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.05em;
+}
+.summon-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(239,68,68,.55); }
+.summon-btn:active { transform: scale(0.97); }
+.summon-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ---- Card ---- */
+.card {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,.5);
+  animation: pop 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.8) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.card-header {
+  padding: 1.4rem 1.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--type-color, #374151);
+}
+
+.pokemon-id   { font-size: 0.85rem; opacity: 0.7; font-weight: 600; }
+.pokemon-name {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  text-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+
+.types { display: flex; gap: 0.5rem; margin-top: 0.2rem; }
+.type-badge {
+  padding: 0.2rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+}
+
+.card-body {
+  background: #1f2937;
+  padding: 1.2rem 1.6rem 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.sprite {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.4));
+  flex-shrink: 0;
+}
+
+/* ---- Stats ---- */
+.stats { flex: 1; display: flex; flex-direction: column; gap: 0.55rem; }
+
+.stat-row { display: flex; flex-direction: column; gap: 0.2rem; }
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9ca3af;
+  font-weight: 600;
+}
+.stat-bar-wrap {
+  background: #374151;
+  border-radius: 9999px;
+  height: 6px;
+  overflow: hidden;
+}
+.stat-bar {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--type-color, #6b7280);
+  transition: width 0.6s cubic-bezier(0.34,1.2,0.64,1);
+}
+.stat-val {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  align-self: flex-end;
+}
+
+/* ---- Loading pokeball ---- */
+.loading {
+  display: flex;
+  justify-content: center;
+}
+
+.pokeball {
+  width: 60px;
+  height: 60px;
+  position: relative;
+  animation: spin 0.7s linear infinite;
+}
+.pokeball-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 50%; border-radius: 60px 60px 0 0;
+  background: #ef4444;
+}
+.pokeball-bot {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 50%; border-radius: 0 0 60px 60px;
+  background: #f3f4f6;
+}
+.pokeball-mid {
+  position: absolute; top: 50%; left: 0; right: 0;
+  height: 8px; margin-top: -4px;
+  background: #1f2937; z-index: 1;
+}
+.pokeball-mid::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  border: 4px solid #1f2937;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Type colors ---- */
+:root {
+  --normal:   #9ca3af; --fire:     #f97316; --water:    #3b82f6;
+  --electric: #eab308; --grass:    #22c55e; --ice:      #67e8f9;
+  --fighting: #ef4444; --poison:   #a855f7; --ground:   #d97706;
+  --flying:   #818cf8; --psychic:  #ec4899; --bug:      #84cc16;
+  --rock:     #78716c; --ghost:    #6366f1; --dragon:   #7c3aed;
+  --dark:     #374151; --steel:    #6b7280; --fairy:    #f9a8d4;
+}
